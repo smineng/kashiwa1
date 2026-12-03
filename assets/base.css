@@ -1,0 +1,78 @@
+/* 共通の土台（仕組み部分）。色・書体・レイアウトは各パターンの style.css で */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;line-height:1.9;font-feature-settings:"palt";overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+
+/* 写真プレースホルダー */
+.ph{position:relative;width:100%;aspect-ratio:16/10;display:grid;place-items:center;
+  background:var(--ph-bg);border:1px dashed var(--ph-line);overflow:hidden}
+.ph span{font-size:12px;letter-spacing:.1em;color:var(--ph-text);padding:.3em .8em;text-align:center}
+.ph::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:linear-gradient(to top right,transparent calc(50% - .5px),var(--ph-line) 50%,transparent calc(50% + .5px)),
+             linear-gradient(to top left,transparent calc(50% - .5px),var(--ph-line) 50%,transparent calc(50% + .5px))}
+.ph span{position:relative;background:var(--ph-bg)}
+.ph-43{aspect-ratio:4/3}.ph-45{aspect-ratio:4/5}.ph-11{aspect-ratio:1}.ph-wide{aspect-ratio:21/9}
+.ph-fill{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+
+/* メニュー：ボタンで開閉 */
+.menu-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.menu-panel>*{min-height:0}
+.menu-box.is-open .menu-panel{grid-template-rows:1fr}
+.menu-panel{overflow:hidden}
+.menu-panel-inner{overflow:hidden}
+.menu-body{display:none}
+.menu-body.is-active{display:block;animation:menuIn .5s ease both}
+@keyframes menuIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.menu-cat ul li{display:flex;align-items:baseline;gap:.6em}
+.menu-cat .dots{flex:1;border-bottom:1px dotted currentColor;opacity:.35;transform:translateY(-.3em)}
+.menu-cat .mp{white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-cat .mp small{font-size:.75em;margin-left:.1em}
+
+/* ふわっと表示 */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* 要確認バッジ */
+.tbc{font-style:normal;font-size:11px;padding:.1em .6em;margin-left:.4em;border-radius:3px;background:#e6b422;color:#222;vertical-align:.1em;letter-spacing:.05em}
+
+/* モック確認用の店舗切替バー */
+.mock-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:999;display:flex;gap:4px;
+  padding:5px;border-radius:999px;background:rgba(20,20,20,.86);backdrop-filter:blur(6px);font:12px/1 sans-serif;max-width:calc(100% - 24px);overflow-x:auto}
+.mock-bar a{color:#ddd;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.mock-bar a.on{background:#fff;color:#111}
+.mock-bar .mb-label{color:#999;padding:7px 8px 7px 10px;white-space:nowrap}
+
+/* ネット予約バナー（店舗ごとの食べログ予約へ） */
+.rsv-banner-band{padding-block:28px}
+.rsv-banner{display:flex;align-items:center;gap:14px 20px;padding:16px 22px;max-width:760px;margin-inline:auto;transition:transform .25s,box-shadow .25s,background .25s}
+.rb-badge{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.3;font-weight:700;letter-spacing:.05em}
+.rb-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.rb-main{font-size:clamp(18px,2.6vw,25px);font-weight:700;letter-spacing:.12em;line-height:1.4}
+.rb-sub{font-size:12px;opacity:.85;line-height:1.6}
+.rb-arrow{flex:none;font-size:22px;transition:transform .3s}
+.rsv-banner:hover .rb-arrow{transform:translateX(6px)}
+#access .rsv-banner-slot{margin-bottom:40px}
+@media (max-width:480px){.rsv-banner{padding:14px 16px;gap:12px}.rb-badge{width:52px;height:52px;font-size:10px}.rb-sub{font-size:11px}}
+
+/* 店舗カード内のボタン */
+.sc-photo{display:block}
+.sc-actions{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}
+.sc-rsv{display:inline-flex;align-items:baseline;gap:8px;padding:11px 20px;font-weight:700;font-size:13px;letter-spacing:.08em;transition:.25s}
+.sc-rsv small{font-size:10px;font-weight:500;opacity:.85}
+.sc-site{font-size:12px;opacity:.75;letter-spacing:.05em}
+.sc-site:hover{opacity:1;text-decoration:underline}
+
+/* 店舗カード内の予約バナー（コンパクト版） */
+.sc-actions{flex-direction:column;align-items:stretch}
+.rsv-banner--card{width:100%;max-width:none;margin:0;padding:12px 16px;gap:12px}
+.rsv-banner--card .rb-badge{width:48px;height:48px;font-size:10px}
+.rsv-banner--card .rb-main{font-size:clamp(16px,1.8vw,19px)}
+.rsv-banner--card .rb-sub{font-size:11px}
+.rsv-banner--card .rb-arrow{font-size:18px}
+.sc-actions .sc-site{align-self:flex-end}
