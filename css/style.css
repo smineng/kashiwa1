@@ -265,6 +265,6 @@ a.sc-insta:hover{background:var(--ink);color:#fff}
 
 /* スマホ：こだわりの とり天（縦長）と日本酒（正方形）は画面幅いっぱいだと大きすぎるので、少し小さくして中央に置く */
 @media (max-width:860px){
-  .kd-toriten .kd-photo .ph.has-img{width:64%;margin-inline:auto}
+  .kd-toriten .kd-photo .ph.has-img{width:72%;margin-inline:auto}
   .kd-sake .kd-photo .ph.has-img{width:72%;margin-inline:auto}
 }
