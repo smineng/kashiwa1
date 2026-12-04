@@ -250,3 +250,6 @@ a.sc-insta:hover{background:var(--ink);color:#fff}
   .hero-copy h1{font-size:clamp(30px,8.5vw,40px)}
   .hero-copy p{margin-top:3.2em}
 }
+
+/* こだわり｜おでん：箸で持ち上げた大根が枠の中央に来るようにする */
+.kd-oden .ph.has-img img{object-position:66% 50%}
