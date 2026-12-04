@@ -232,3 +232,21 @@ a.sc-insta:hover{background:var(--ink);color:#fff}
 .rc-types{list-style:none;padding:0;margin:0 0 28px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .rc-types li{font-family:var(--mincho);font-size:clamp(16px,1.8vw,19px);letter-spacing:.25em;padding:.7em 1em;border:1px solid var(--ink);width:10em;box-sizing:border-box}
 .rc-text{color:var(--sub);font-size:14px;line-height:2;margin:0}
+
+/* スマホ：写真が切れすぎないようにする */
+@media (max-width:860px){
+  /* トップ写真は横長なので、画面いっぱいに広げず、料理全体が入る高さで中央に置き、上下を背景になじませる */
+  .hero .ph.has-img img{top:14%;height:46%;object-position:50% 50%;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+  /* こだわりの写真は切らずに、元の縦横比のまま見せる */
+  .kd-photo .ph.has-img{aspect-ratio:auto}
+  .kd-photo .ph.has-img img{position:static;height:auto;display:block}
+}
+@media (max-width:860px){
+  /* 写真を上に、縦書きのコピーを写真の下に置いて重ならないようにする */
+  .hero .ph.has-img img{top:9%;height:46%}
+  .hero-copy{top:auto;bottom:112px;transform:none}
+  .hero-copy h1{font-size:clamp(30px,8.5vw,40px)}
+  .hero-copy p{margin-top:3.2em}
+}
