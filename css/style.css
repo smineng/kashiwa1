@@ -253,3 +253,12 @@ a.sc-insta:hover{background:var(--ink);color:#fff}
 
 /* こだわり｜おでん：箸で持ち上げた大根が枠の中央に来るようにする */
 .kd-oden .ph.has-img img{object-position:66% 50%}
+
+/* TOPの店舗名：PCは1行、スマホは「西新宿はなれ」のあとで改行する */
+.hero-tag .sp-br{display:none}
+@media (max-width:860px){
+  .hero-tag .pc-sep{display:none}
+  .hero-tag .sp-br{display:inline}
+  .hero-tag{line-height:2}
+}
+@media (max-width:860px){ .hero .scroll{display:none} }
