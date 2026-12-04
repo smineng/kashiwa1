@@ -8,23 +8,23 @@ window.KASHIWA = {
     ['社名', '株式会社かしわ'],
     ['所在地', '〒000-0000 東京都○○区○○ 0-0-0（要確認）'],
     ['設立', '20XX年X月X日（要確認）'],
-    ['代表取締役', '○○ ○○（要確認）'],
-    ['経営店舗数', '4店舗（高田馬場・代々木・西新宿・浜松町）'],
+    ['代表取締役', '山下 雄三'],
+    ['経営店舗数', '直営店5店舗（高田馬場・代々木・西新宿・西新宿はなれ・浜松町）\nフランチャイズ1店舗（東高円寺）'],
   ],
 
   kodawari: [
     {
-      key: 'toriten', no: '壱', title: 'とり天', en: 'TORITEN',
+      key: 'toriten', photo: 'img/photo_toriten.jpg', no: '壱', title: 'とり天', en: 'TORITEN',
       lead: 'おでん出汁に漬け込む、名物の一枚。',
       text: '大分の郷土料理「とり天」を、かしわ流に。鶏肉をおでんの出汁にじっくり漬け込み、小麦粉と米粉を合わせた衣でさっくりと揚げます。噛むほどに出汁がじゅわっと広がる、ここでしか出会えない一品です。',
     },
     {
-      key: 'oden', no: '弐', title: 'おでん', en: 'ODEN',
+      key: 'oden', photo: 'img/photo_oden.jpg', no: '弐', title: 'おでん', en: 'ODEN',
       lead: '継ぎ足さない、毎日ひく出汁。',
       text: '鰹節から毎日ひく出汁は継ぎ足しをせず、その日のうちに使い切ります。澄んだ出汁がしみた大根、鶏のつくね「名物かしわ」など定番から変わり種まで。最後は出汁茶漬けやそーめんで〆まで楽しめます。',
     },
     {
-      key: 'sake', no: '参', title: '日本酒', en: 'SAKE',
+      key: 'sake', photo: 'img/photo_sake.jpg', no: '参', title: '日本酒', en: 'SAKE',
       lead: '全国から、いまおいしい一杯を。',
       text: '定番の銘柄に加え、季節ごとに入れ替わる地酒を全国から厳選。冷やでも燗でも、とり天とおでんに寄り添う一杯をスタッフがご案内します。',
     },
@@ -36,19 +36,21 @@ window.KASHIWA = {
     /* ------------------------------------------------ 高田馬場 */
     takadanobaba: {
       id: 'takadanobaba',
+      exterior: 'img/exterior_takadanobaba.jpg',
+      tabelog: 'https://tabelog.com/tokyo/A1305/A130503/13254672/',
       name: 'かしわ 高田馬場店', area: '高田馬場', en: 'TAKADANOBABA',
       url: 'https://kashiwa-takadanobaba.com/',
       catchSub: '高田馬場駅 徒歩5分の居酒屋',
       address: '〒169-0075 東京都新宿区高田馬場2-14-27 高橋ビル 1F',
       access: '高田馬場駅から徒歩5分',
       tel: '080-7012-8142',
-      hours: ['ランチ｜月〜金 11:30–14:00（L.O.13:30）', 'ディナー｜月〜土・祝 17:00–24:00（L.O.料理23:00／ドリンク23:30）'],
-      holiday: '日曜日',
+      hours: ['ランチ｜月〜金 11:30–13:30', 'ディナー｜月〜金 17:00–23:30', '土・日・祝｜15:00–22:30'],
+      holiday: '不定休',
       seats: '要確認',
       smoking: '全席禁煙',
       payment: 'VISA / Mastercard / AMEX / Diners / JCB / Suica / PASMO / PayPay',
       reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13254672',
-      instagram: '',
+      instagram: 'https://www.instagram.com/kashiwa_takadanobaba/',
       space: 'カウンターとテーブル席。仕事帰りのひとり飲みから、仲間との飲み会まで気軽にどうぞ。',
       topics: [
         ['飲み会・宴会におすすめ', '生ビール付き飲み放題のコースをご用意。歓送迎会にも。'],
@@ -89,6 +91,8 @@ window.KASHIWA = {
     /* ------------------------------------------------ 代々木 */
     yoyogi: {
       id: 'yoyogi',
+      exterior: 'img/exterior_yoyogi.jpg',
+      tabelog: 'https://tabelog.com/tokyo/A1304/A130403/13261314/',
       name: 'かしわ 代々木店', area: '代々木', en: 'YOYOGI',
       url: 'https://kashiwa-yoyogi.com/',
       catchSub: '代々木駅 徒歩3分の居酒屋',
@@ -143,6 +147,8 @@ window.KASHIWA = {
     /* ------------------------------------------------ 西新宿 */
     nishishinjuku: {
       id: 'nishishinjuku',
+      exterior: 'img/exterior_nishishinjuku.jpg',
+      tabelog: 'https://tabelog.com/tokyo/A1304/A130401/13290053/',
       name: 'かしわ 西新宿店', area: '西新宿', en: 'NISHI-SHINJUKU',
       url: 'https://kashiwa-shinjuku.com/',
       catchSub: '新宿駅南口 徒歩2分の居酒屋',
@@ -155,7 +161,7 @@ window.KASHIWA = {
       smoking: '全席喫煙可',
       payment: 'VISA / Mastercard / AMEX / Diners / JCB / 各種電子マネー / PayPay',
       reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13290053',
-      instagram: '',
+      instagram: 'https://www.instagram.com/kashiwa.shinjuku/',
       space: '総席数30席。新宿駅南口からすぐ、待ち合わせにも便利な一軒です。',
       topics: [
         ['出汁にこだわる「おでん」', '毎日ひく鰹出汁。継ぎ足しなしの澄んだ味。'],
@@ -195,6 +201,8 @@ window.KASHIWA = {
     /* ------------------------------------------------ 浜松町 */
     hamamatsucho: {
       id: 'hamamatsucho',
+      exterior: 'img/exterior_hamamatsucho.jpg',
+      tabelog: 'https://tabelog.com/tokyo/A1314/A131401/13313579/',
       name: 'かしわ 浜松町店', area: '浜松町', en: 'HAMAMATSUCHO',
       url: 'https://kashiwa-hamamatsucho.com/',
       catchSub: 'JR浜松町駅 徒歩5分の居酒屋',

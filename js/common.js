@@ -41,22 +41,32 @@
   }
 
   /* ---------- 店舗カード ---------- */
+  // 隣り合うカードで行の高さがずれないよう、営業時間の行数を最も多い店にそろえる
+  const MAX_HOURS = Math.max(...D.storeOrder.map((id) => D.stores[id].hours.length));
+  const INSTA_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
   function storeCard(s) {
+    const tl = `href="${s.tabelog}" target="_blank" rel="noopener"`;
+    const insta = s.instagram
+      ? `<a class="sc-insta" href="${s.instagram}" target="_blank" rel="noopener" aria-label="${esc(s.name)} のInstagram">${INSTA_SVG}<span>Instagram</span></a>`
+      : `<span class="sc-insta is-tbc" title="アカウントURL要確認">${INSTA_SVG}<span>Instagram<em class="tbc">要確認</em></span></span>`;
     return `<div class="store-card reveal">
-      <a class="sc-photo" href="store.html#${s.id}">${ph(s.area + '店 外観', 'ph-43')}<span class="sc-go">店舗サイトへ</span></a>
+      <a class="sc-photo" ${tl}>${s.exterior ? `<img class="sc-img" src="${s.exterior}" alt="${esc(s.name)}の外観" loading="lazy">` : ph(s.area + '店 外観', 'ph-43')}<span class="sc-go">食べログで見る</span></a>
       <div class="sc-body">
-        <p class="sc-en">${s.en}</p>
-        <h3 class="sc-name"><a href="store.html#${s.id}">${esc(s.name)}</a></h3>
+        <div class="sc-head">
+          <div><p class="sc-en">${s.en}</p>
+          <h3 class="sc-name"><a ${tl}>${esc(s.name)}</a></h3></div>
+          ${insta}
+        </div>
         <dl class="sc-dl">
           <div><dt>住所</dt><dd>${esc(s.address)}</dd></div>
           <div><dt>アクセス</dt><dd>${esc(s.access)}</dd></div>
-          <div><dt>営業時間</dt><dd>${s.hours.map(esc).join('<br>')}</dd></div>
+          <div><dt>営業時間</dt><dd>${s.hours.map(esc).join('<br>')}${'<span class="hours-pad" aria-hidden="true"><br>&nbsp;</span>'.repeat(MAX_HOURS - s.hours.length)}</dd></div>
           <div><dt>定休日</dt><dd>${esc(s.holiday)}</dd></div>
           <div><dt>TEL</dt><dd>${esc(s.tel)}</dd></div>
         </dl>
         <div class="sc-actions">
           ${rsvBanner(s, 'rsv-banner--card')}
-          <a class="sc-site" href="store.html#${s.id}">${esc(s.url.replace('https://', '').replace(/\/$/, ''))} →</a>
+          <a class="sc-site" ${tl}>食べログで店舗情報・口コミを見る →</a>
         </div>
       </div></div>`;
   }
@@ -76,14 +86,14 @@
   /* ---------- 会社概要 ---------- */
   function mountCompany(el) {
     if (!el) return;
-    el.innerHTML = D.company.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v).replace(/（要確認）/, '<em class="tbc">要確認</em>')}</dd></div>`).join('');
+    el.innerHTML = D.company.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v).replace(/（要確認）/, '<em class="tbc">要確認</em>').replace(/\n/g, '<br>')}</dd></div>`).join('');
   }
 
   /* ---------- こだわり ---------- */
   function mountKodawari(el) {
     if (!el) return;
     el.innerHTML = D.kodawari.map((k, i) => `<article class="kd kd-${k.key} reveal">
-      <div class="kd-photo">${ph(k.title, 'ph-45')}</div>
+      <div class="kd-photo">${k.photo ? `<div class="ph ph-45 has-img"><img src="${k.photo}" alt="${esc(k.title)}" loading="lazy"></div>` : ph(k.title, 'ph-45')}</div>
       <div class="kd-text">
         <p class="kd-no"><span>${k.no}</span>${String(i + 1).padStart(2, '0')}</p>
         <p class="kd-en">${k.en}</p>
@@ -137,6 +147,25 @@
     if (sw) sw.innerHTML = D.storeOrder.map((k) => `<a href="store.html#${k}" class="${k === s.id ? 'on' : ''}">${D.stores[k].area}</a>`).join('');
   }
 
+  /* ---------- 横に並んだ店舗カードの行の高さをそろえる ---------- */
+  function alignStoreRows(root) {
+    if (!root) return;
+    const cards = $$('.store-card', root);
+    const parts = (c) => [$('.sc-head', c), ...$$('.sc-dl > div', c)];
+    cards.forEach((c) => parts(c).forEach((el) => { if (el) el.style.minHeight = ''; }));
+    // 同じ行（上端が同じ位置）に並んだカードごとに、各項目の高さを最大値にそろえる
+    const rows = {};
+    cards.forEach((c) => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(c); });
+    Object.values(rows).forEach((group) => {
+      if (group.length < 2) return;
+      const lists = group.map(parts);
+      lists[0].forEach((_, i) => {
+        const h = Math.max(...lists.map((l) => (l[i] ? l[i].offsetHeight : 0)));
+        lists.forEach((l) => { if (l[i]) l[i].style.minHeight = h + 'px'; });
+      });
+    });
+  }
+
   /* ---------- 共通UI ---------- */
   function initUI() {
     // ハンバーガー
@@ -160,6 +189,11 @@
       mountStores($('#stores'));
       mountCompany($('#company'));
       initUI();
+      const align = () => alignStoreRows($('#stores'));
+      align();
+      window.addEventListener('resize', align);
+      window.addEventListener('load', align);
+      if (document.fonts) document.fonts.ready.then(align);
     },
     initStore() { mountStorePage(); initUI(); },
   };

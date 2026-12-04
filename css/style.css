@@ -185,3 +185,50 @@ body{background:var(--bg);color:var(--ink);font-family:var(--gothic);font-size:1
 .rb-main{font-family:var(--mincho);font-weight:600;letter-spacing:.2em}
 .sc-rsv{background:var(--accent);color:#fff}
 .sc-rsv:hover{background:var(--ink)}
+
+/* 店舗名＋Instagramアイコン */
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.sc-head .sc-name{margin-bottom:0}
+.sc-name a:hover{color:var(--accent)}
+.sc-insta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1px solid var(--ink);font-size:11px;letter-spacing:.12em;transition:.3s;margin-top:6px}
+.sc-insta svg{display:block}
+a.sc-insta:hover{background:var(--ink);color:#fff}
+.sc-insta.is-tbc{border-style:dashed;color:var(--sub)}
+.sc-insta.is-tbc .tbc{margin-left:6px}
+@media (max-width:480px){.sc-insta>span{display:none}.sc-insta{padding:9px}.sc-insta.is-tbc>span{display:inline}}
+
+/* 画像ロゴ（写真の上では白、スクロール後は黒） */
+.logo-img{display:block;line-height:0}
+.logo-img img{height:80px;width:auto;filter:invert(1);transition:height .4s,filter .4s}
+.is-scrolled .hd .logo-img img{height:58px;filter:none}
+.nav-open .hd .logo-img img{filter:invert(1)}
+.ft .logo-img img{height:84px}
+@media (max-width:860px){.logo-img img{height:60px}.is-scrolled .hd .logo-img img{height:48px}}
+
+/* 導入文の上の鳥イラスト（旧「柏」の丸） */
+.intro .seal-bird{display:block;width:auto;height:auto;border:0;border-radius:0;margin:0 auto 36px}
+.seal-bird img{display:block;width:clamp(120px,14vw,160px);height:auto;margin-inline:auto}
+
+/* 店舗の外観写真 */
+.sc-photo .sc-img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.store-card:hover .sc-photo .sc-img{transform:scale(1.04)}
+
+/* 営業時間の空行（2列表示のときだけ使い、1列のスマホでは消す） */
+@media (max-width:860px){.hours-pad{display:none}}
+
+/* トップ写真：右の縦書きコピーと料理が重ならないよう、写真を左に寄せて右端を背景になじませる */
+.hero .ph.has-img{background:#0d0a08}
+.hero .ph.has-img img{object-position:35% 50%}
+@media (min-width:861px){
+  .hero .ph.has-img img{width:78%;-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent);mask-image:linear-gradient(90deg,#000 72%,transparent)}
+}
+@media (max-width:860px){
+  .hero::after{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.55))}
+}
+
+/* 採用情報 */
+.recruit{max-width:760px;margin-inline:auto;text-align:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:clamp(36px,5vw,56px) 16px}
+.rc-now{font-family:var(--mincho);font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:.3em;margin:0 0 24px}
+.rc-types{list-style:none;padding:0;margin:0 0 28px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.rc-types li{font-family:var(--mincho);font-size:clamp(16px,1.8vw,19px);letter-spacing:.25em;padding:.7em 1em;border:1px solid var(--ink);width:10em;box-sizing:border-box}
+.rc-text{color:var(--sub);font-size:14px;line-height:2;margin:0}
