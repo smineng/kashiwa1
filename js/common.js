@@ -65,10 +65,7 @@
           <div><dt>定休日</dt><dd>${esc(s.holiday)}</dd></div>
           <div><dt>TEL</dt><dd>${esc(s.tel)}</dd></div>
         </dl>
-        <div class="sc-actions">
-          ${s.reserve ? rsvBanner(s, 'rsv-banner--card') : ''}
-          <a class="sc-site" ${tl}>食べログで店舗情報・口コミを見る →</a>
-        </div>
+        ${s.reserve ? `<div class="sc-actions">${rsvBanner(s, 'rsv-banner--card')}</div>` : ''}
       </div></div>`;
   }
 
