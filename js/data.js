@@ -209,7 +209,7 @@ window.KASHIWA = {
       tel: '080-7008-2597',
       hours: ['ランチ｜平日 11:30–13:30', 'ディナー｜平日 17:00–23:30', '土｜15:00–22:30（L.O.22:00）'],
       holiday: '日曜日・祝日',
-      reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13302056',
+      reserve: false, // 食べログのネット予約につながらないため、バナーを出さない
       instagram: false,
     },
 
@@ -279,7 +279,7 @@ window.KASHIWA = {
       tel: '03-5913-8285',
       hours: ['月〜土・祝前日｜17:00–翌3:00（L.O.2:30）', '日・祝｜17:00–23:00（L.O.22:30）'],
       holiday: '不定休',
-      reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13299542',
+      reserve: false, // 食べログのネット予約につながらないため、バナーを出さない
       instagram: 'https://www.instagram.com/kashiwa.higashikouenji/',
     },
   },

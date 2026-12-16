@@ -66,7 +66,7 @@
           <div><dt>TEL</dt><dd>${esc(s.tel)}</dd></div>
         </dl>
         <div class="sc-actions">
-          ${rsvBanner(s, 'rsv-banner--card')}
+          ${s.reserve ? rsvBanner(s, 'rsv-banner--card') : ''}
           <a class="sc-site" ${tl}>食べログで店舗情報・口コミを見る →</a>
         </div>
       </div></div>`;
