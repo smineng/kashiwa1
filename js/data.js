@@ -210,7 +210,7 @@ window.KASHIWA = {
       hours: ['ランチ｜平日 11:30–13:30', 'ディナー｜平日 17:00–23:30', '土｜15:00–22:30（L.O.22:00）'],
       holiday: '日曜日・祝日',
       reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13302056',
-      instagram: '',
+      instagram: false,
     },
 
     /* ------------------------------------------------ 浜松町 */

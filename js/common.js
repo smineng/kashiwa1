@@ -46,7 +46,8 @@
   const INSTA_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
   function storeCard(s) {
     const tl = `href="${s.tabelog}" target="_blank" rel="noopener"`;
-    const insta = s.instagram
+    // instagram: false の店舗はアカウントがないので、アイコンを出さない
+    const insta = s.instagram === false ? '' : s.instagram
       ? `<a class="sc-insta" href="${s.instagram}" target="_blank" rel="noopener" aria-label="${esc(s.name)} のInstagram">${INSTA_SVG}<span>Instagram</span></a>`
       : `<span class="sc-insta is-tbc" title="アカウントURL要確認">${INSTA_SVG}<span>Instagram<em class="tbc">要確認</em></span></span>`;
     return `<div class="store-card reveal">
