@@ -50,7 +50,7 @@
       ? `<a class="sc-insta" href="${s.instagram}" target="_blank" rel="noopener" aria-label="${esc(s.name)} のInstagram">${INSTA_SVG}<span>Instagram</span></a>`
       : `<span class="sc-insta is-tbc" title="アカウントURL要確認">${INSTA_SVG}<span>Instagram<em class="tbc">要確認</em></span></span>`;
     return `<div class="store-card reveal">
-      <a class="sc-photo" ${tl}>${s.exterior ? `<img class="sc-img" src="${s.exterior}" alt="${esc(s.name)}の外観" loading="lazy">` : ph(s.area + '店 外観', 'ph-43')}<span class="sc-go">食べログで見る</span></a>
+      <a class="sc-photo" ${tl}>${s.exterior ? `<img class="sc-img" src="${s.exterior}" alt="${esc(s.photoAlt || s.name + 'の外観')}" loading="lazy">` : ph(s.area + '店 外観', 'ph-43')}<span class="sc-go">食べログで見る</span></a>
       <div class="sc-body">
         <div class="sc-head">
           <div><p class="sc-en">${s.en}</p>

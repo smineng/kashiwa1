@@ -30,7 +30,7 @@ window.KASHIWA = {
     },
   ],
 
-  storeOrder: ['takadanobaba', 'yoyogi', 'nishishinjuku', 'hamamatsucho'],
+  storeOrder: ['takadanobaba', 'yoyogi', 'nishishinjuku', 'hanare', 'hamamatsucho', 'higashikoenji'],
 
   stores: {
     /* ------------------------------------------------ 高田馬場 */
@@ -198,6 +198,21 @@ window.KASHIWA = {
       },
     },
 
+    /* ------------------------------------------------ 西新宿はなれ */
+    hanare: {
+      id: 'hanare',
+      exterior: 'img/exterior_hanare.jpg',
+      tabelog: 'https://tabelog.com/tokyo/A1304/A130401/13302056/',
+      name: 'かしわ 西新宿はなれ', area: '西新宿はなれ', en: 'NISHI-SHINJUKU HANARE',
+      address: '〒160-0023 東京都新宿区西新宿1-18-4',
+      access: '新宿駅南口から徒歩1分',
+      tel: '050-5595-3540',
+      hours: ['ランチ｜平日 11:30–13:30', 'ディナー｜平日 17:00–23:30', '土｜15:00–22:30（L.O.22:00）'],
+      holiday: '日曜日・祝日',
+      reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13302056',
+      instagram: '',
+    },
+
     /* ------------------------------------------------ 浜松町 */
     hamamatsucho: {
       id: 'hamamatsucho',
@@ -250,6 +265,22 @@ window.KASHIWA = {
           { cat: 'ランチ限定 かしわの定食', note: '平日11:00〜15:00／土・祝11:00〜14:00／ご飯・お出汁おかわり1回無料', items: [['かしわ天ぷら定食', 900], ['もも天ぷら甘酢かけ定食', 1000], ['天ぷら1枚追加', 50]] },
         ],
       },
+    },
+
+    /* ------------------------------------------------ 東高円寺 */
+    higashikoenji: {
+      id: 'higashikoenji',
+      exterior: 'img/exterior_higashikoenji.jpg',
+      photoAlt: 'かしわ 東高円寺店の店内（カウンター席）',
+      tabelog: 'https://tabelog.com/tokyo/A1319/A131904/13299542/',
+      name: 'かしわ 東高円寺店', area: '東高円寺', en: 'HIGASHI-KOENJI',
+      address: '〒166-0003 東京都杉並区高円寺南1-6-6 M.Yビル B1F',
+      access: '東京メトロ丸ノ内線 東高円寺駅北口から徒歩30秒',
+      tel: '050-5594-8566',
+      hours: ['月〜土・祝前日｜17:00–翌3:00（L.O.2:30）', '日・祝｜17:00–23:00（L.O.22:30）'],
+      holiday: '不定休',
+      reserve: 'https://yoyaku.tabelog.com/yoyaku/net_booking_form/index?rcd=13299542',
+      instagram: 'https://www.instagram.com/kashiwa.higashikouenji/',
     },
   },
 };
